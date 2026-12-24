@@ -1,0 +1,43 @@
+name: Build MTZ
+
+on:
+  workflow_dispatch:
+    inputs:
+      theme_dir:
+        description: "Theme directory containing theme.json"
+        required: true
+        default: "themes/sample-mono-white"
+  push:
+    branches:
+      - main
+    paths:
+      - "themes/**"
+      - "scripts/**"
+      - "templates/**"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build and verify MTZ
+        env:
+          THEME_DIR: ${{ inputs.theme_dir || 'themes/sample-mono-white' }}
+        run: python scripts/pack_mtz.py "$THEME_DIR"
+
+      - name: Upload MTZ Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mtz-package
+          path: output/*.mtz
+          if-no-files-found: error

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<IconTransform>
+    <PointsMapping>
+        <Point fromX="0" fromY="0" toX="18" toY="18"/>
+        <Point fromX="0" fromY="90" toX="18" toY="72"/>
+        <Point fromX="90" fromY="90" toX="72" toY="72"/>
+        <Point fromX="90" fromY="0" toX="72" toY="18"/>
+    </PointsMapping>
+    <IconFilters>
+        <Filter name="Hsl">
+            <Param name="SaturationModify" value="0"/>
+            <Param name="SaturationAdjust" value="0"/>
+        </Filter>
+        <Filter name="Levels">
+            <Param name="InputMin" value="200"/>
+            <Param name="InputMiddle" value="0.5"/>
+            <Param name="InputMax" value="223"/>
+            <Param name="OutputMin" value="0"/>
+            <Param name="OutputMax" value="255"/>
+        </Filter>
+        <Filter name="GrayScale">
+            <Param name="BlackColor" value="#00ffffff"/>
+            <Param name="WhiteColor" value="#fff2f4f4"/>
+        </Filter>
+    </IconFilters>
+</IconTransform>

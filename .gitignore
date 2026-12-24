@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Built outputs (keep folder via .gitkeep)
+output/*.mtz
+output/*.png
+output/*.jpg
+!output/.gitkeep
+
+# OS / Sync junk
+desktop.ini
+Thumbs.db
+.DS_Store
+.tmp.driveupload/

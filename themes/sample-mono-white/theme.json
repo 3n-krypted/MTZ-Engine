@@ -1,0 +1,14 @@
+{
+  "title": "Sample Mono White",
+  "outputName": "SAMPLE_MONO_WHITE.mtz",
+  "author": "MTZ-Engine",
+  "designer": "MTZ-Engine",
+  "version": "1.0",
+  "uiVersion": 17,
+  "editorVersion": "2.0.8",
+  "miuiAdapterVersion": "3.3",
+  "iconsDir": "samples/icons_raw_bw",
+  "iconPattern": "samples/white_squircle_base.png",
+  "fallbackFilter": "light",
+  "wallpaperGradient": ["#E9ECF1", "#CFD6E0"]
+}

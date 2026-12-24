@@ -1,0 +1,29 @@
+# MTZ-Engine
+
+Shareable starter kit for **vibe-coding Xiaomi / HyperOS `.mtz` themes from scratch** — works on **Antigravity Remote** (phone/web, no PC needed), **Antigravity Desktop**, and **GitHub Actions**.
+
+## What's Inside
+- **`scripts/pack_mtz.py`** — Pure-Python `.mtz` packager & verifier (no Windows tools needed).
+- **`samples/icons_raw_bw/`** — 196 starter `512x512` monochrome app icons (package-name mapped).
+- **`samples/grids_6x6/`** — 6×6 glyph grids (`grid_001.png`–`grid_006.png`), `grid_manifest.json`, and `Prompt.md` for AI style transfer.
+- **`samples/folders_transparent/`** — Default 100% transparent `900x900` folder slots.
+- **`templates/`** — `description.xml.tpl`, light & dark `transform_config.xml` templates.
+- **`themes/sample-mono-white/`** — Ready-to-build example theme.
+- **`.github/workflows/build-mtz.yml`** — Auto-builds and uploads `.mtz` as a downloadable Artifact.
+
+## Quick Start (Local or Cloud Sandbox)
+```bash
+pip install -r requirements.txt
+python scripts/pack_mtz.py themes/sample-mono-white
+```
+Output is saved to `output/SAMPLE_MONO_WHITE.mtz` and automatically verified.
+
+## Vibe-Coding on Antigravity Remote (No PC)
+1. Open `https://antigravity.google.com/remote` and connect this GitHub repo.
+2. Prompt the agent, for example:
+   > Create a new theme in `themes/matte-sage/` using the starter icons in `samples/icons_raw_bw/`, tint them into a matte dark sage style with a matching `1220x2712` gradient wallpaper, and build `output/MATTE_SAGE.mtz`.
+3. Download the generated `.mtz` from your remote session, **GitHub → Actions → Artifacts**, or save it to your connected Google Drive.
+
+## Sharing With Others
+- **Private repo:** Go to **Settings → Collaborators** and invite your sibling's GitHub username.
+- **Public template (later):** Flip the repo to **Public**, enable **Template repository** in Settings, and share the link so anyone can click **Use this template**.

@@ -3,13 +3,14 @@
 Shareable starter kit for **vibe-coding Xiaomi / HyperOS `.mtz` themes from scratch** — works on **Antigravity Remote** (phone/web, no PC needed), **Antigravity Desktop**, and **GitHub Actions**.
 
 ## What's Inside
-- **`scripts/pack_mtz.py`** — Pure-Python `.mtz` packager & verifier (no Windows tools needed).
+- **`scripts/pack_mtz.py`** — Pure-Python `.mtz` packager & verifier (no Windows tools needed). Validates XML in `description.xml` and `transform_config.xml`.
+- **`scripts/slice_grid.py`** — Proportional 6×6 grid slicer that cuts restyled AI grids back into named `512x512` RGBA PNGs using `grid_manifest.json` (supports `--trim`, `--glyph-scale`, `--plate`, and `--preview`).
 - **`samples/icons_raw_bw/`** — 196 starter `512x512` monochrome app icons (package-name mapped).
 - **`samples/grids_6x6/`** — 6×6 glyph grids (`grid_001.png`–`grid_006.png`), `grid_manifest.json`, and `Prompt.md` for AI style transfer.
 - **`samples/folders_transparent/`** — Default 100% transparent `900x900` folder slots.
 - **`templates/`** — `description.xml.tpl`, light & dark `transform_config.xml` templates.
 - **`themes/sample-mono-white/`** — Ready-to-build example theme.
-- **`.github/workflows/build-mtz.yml`** — Auto-builds and uploads `.mtz` as a downloadable Artifact.
+- **`.github/workflows/build-mtz.yml`** — Auto-builds changed themes on `push` (or all themes if `scripts/`/`templates/` changed) and uploads `.mtz` Artifacts.
 
 ## Quick Start (Local or Cloud Sandbox)
 ```bash

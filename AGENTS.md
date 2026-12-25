@@ -14,6 +14,7 @@ Build Xiaomi / HyperOS `.mtz` icon + wallpaper themes from scratch using pure Py
 
 ## Repo Layout
 - `scripts/pack_mtz.py` — Cross-platform `.mtz` builder + verifier (`python scripts/pack_mtz.py themes/<slug>`).
+- `scripts/slice_grid.py` — Proportional 6×6 grid slicer matched to `grid_manifest.json` (single `--grid` or folder, optional `--trim`, `--glyph-scale`, `--plate`, `--preview`).
 - `samples/icons_raw_bw/` — 196 starter `512x512` monochrome app icons (named by Android package name).
 - `samples/grids_6x6/` — 6×6 style-transfer grids (`grid_001.png`..`grid_006.png`), `grid_manifest.json`, and `Prompt.md`.
 - `samples/folders_transparent/` — 4 transparent `900x900` folder PNGs.

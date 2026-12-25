@@ -12,9 +12,12 @@ from __future__ import annotations
 import argparse
 import io
 import json
+import re
 import sys
+import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
 
 from PIL import Image, ImageDraw
 
@@ -140,20 +143,33 @@ def make_launcher_preview(wallpaper: Image.Image, icon_paths: list[Path]) -> byt
     return buf.getvalue()
 
 
+INVALID_XML_CTRL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+
+
+def _xml_text(field_name: str, value: object) -> str:
+    raw = str(value)
+    if INVALID_XML_CTRL_RE.search(raw):
+        raise ValueError(f"Invalid XML control character found in description field '{field_name}'")
+    return xml_escape(raw, {'"': "&quot;", "'": "&apos;"})
+
+
 def render_description_xml(cfg: dict) -> bytes:
     tpl = (TEMPLATES_DIR / "description.xml.tpl").read_text(encoding="utf-8")
     replacements = {
-        "{{TITLE}}": str(cfg.get("title", "Untitled Theme")),
-        "{{AUTHOR}}": str(cfg.get("author", "MTZ-Engine")),
-        "{{DESIGNER}}": str(cfg.get("designer", cfg.get("author", "MTZ-Engine"))),
-        "{{VERSION}}": str(cfg.get("version", "1.0")),
-        "{{UI_VERSION}}": str(cfg.get("uiVersion", 17)),
-        "{{EDITOR_VERSION}}": str(cfg.get("editorVersion", "2.0.8")),
-        "{{MIUI_ADAPTER_VERSION}}": str(cfg.get("miuiAdapterVersion", "3.3")),
+        "{{TITLE}}": _xml_text("title", cfg.get("title", "Untitled Theme")),
+        "{{AUTHOR}}": _xml_text("author", cfg.get("author", "MTZ-Engine")),
+        "{{DESIGNER}}": _xml_text("designer", cfg.get("designer", cfg.get("author", "MTZ-Engine"))),
+        "{{VERSION}}": _xml_text("version", cfg.get("version", "1.0")),
+        "{{UI_VERSION}}": _xml_text("uiVersion", cfg.get("uiVersion", 17)),
+        "{{EDITOR_VERSION}}": _xml_text("editorVersion", cfg.get("editorVersion", "2.0.8")),
+        "{{MIUI_ADAPTER_VERSION}}": _xml_text("miuiAdapterVersion", cfg.get("miuiAdapterVersion", "3.3")),
     }
     for k, v in replacements.items():
         tpl = tpl.replace(k, v)
-    return tpl.encode("utf-8")
+    xml_bytes = tpl.encode("utf-8")
+    # Fail fast before writing an invalid package
+    ET.fromstring(xml_bytes)
+    return xml_bytes
 
 
 def build_mtz(theme_dir: Path, out_path: Path | None = None) -> Path:
@@ -265,15 +281,25 @@ def verify_mtz(mtz_path: Path) -> None:
             if required not in names:
                 raise AssertionError(f"Missing top-level entry: {required}")
 
+        try:
+            ET.fromstring(z.read("description.xml"))
+        except ET.ParseError as exc:
+            raise AssertionError(f"Invalid XML in description.xml: {exc}") from exc
+
         with zipfile.ZipFile(io.BytesIO(z.read("icons")), "r") as iz:
             inames = iz.namelist()
             if "transform_config.xml" not in inames:
                 raise AssertionError("Missing transform_config.xml inside icons archive")
+            try:
+                ET.fromstring(iz.read("transform_config.xml"))
+            except ET.ParseError as exc:
+                raise AssertionError(f"Invalid XML in transform_config.xml: {exc}") from exc
             for slot in FOLDER_SLOTS:
                 if slot not in inames:
                     raise AssertionError(f"Missing folder slot inside icons archive: {slot}")
             app_icons = [n for n in inames if n.startswith("res/drawable-xxhdpi/") and n.endswith(".png")]
             print(f"Verify OK: {mtz_path.name} | {len(names)} top entries | {len(app_icons)} drawable PNGs")
+            print("XML OK: description.xml & transform_config.xml valid")
 
         wp = Image.open(io.BytesIO(z.read("wallpaper/default_wallpaper.jpg")))
         if wp.size != (1220, 2712):

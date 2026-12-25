@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -30,10 +32,61 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Build and verify MTZ
+      - name: Detect target themes and build MTZ
         env:
-          THEME_DIR: ${{ inputs.theme_dir || 'themes/sample-mono-white' }}
-        run: python scripts/pack_mtz.py "$THEME_DIR"
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_THEME_DIR: ${{ inputs.theme_dir }}
+        run: |
+          python - <<'PY'
+          import os, subprocess, sys
+          from pathlib import Path
+
+          def all_valid_themes():
+              return sorted(str(p.parent) for p in Path("themes").glob("*/theme.json"))
+
+          event = os.environ.get("EVENT_NAME", "")
+          input_dir = os.environ.get("INPUT_THEME_DIR", "").strip()
+
+          targets = []
+          if event == "workflow_dispatch" and input_dir:
+              targets = [input_dir]
+          else:
+              # Detect changed files between HEAD~1 and HEAD
+              diff = subprocess.run(
+                  ["git", "diff", "--name-only", "HEAD~1", "HEAD"],
+                  capture_output=True,
+                  text=True,
+              )
+              if diff.returncode == 0:
+                  changed_files = [line.strip() for line in diff.stdout.splitlines() if line.strip()]
+                  global_change = any(
+                      f.startswith("scripts/") or f.startswith("templates/")
+                      for f in changed_files
+                  )
+                  if global_change:
+                      targets = all_valid_themes()
+                  else:
+                      seen = set()
+                      for f in changed_files:
+                          parts = Path(f).parts
+                          if len(parts) >= 2 and parts[0] == "themes":
+                              candidate = Path("themes") / parts[1]
+                              if (candidate / "theme.json").is_file() and str(candidate) not in seen:
+                                  seen.add(str(candidate))
+                                  targets.append(str(candidate))
+              if not targets:
+                  targets = all_valid_themes()
+
+          if not targets:
+              print("ERROR: No valid theme directories found under themes/*/theme.json", file=sys.stderr)
+              sys.exit(1)
+
+          print("Building theme(s):", ", ".join(targets))
+          for t in targets:
+              res = subprocess.run([sys.executable, "scripts/pack_mtz.py", t])
+              if res.returncode != 0:
+                  sys.exit(res.returncode)
+          PY
 
       - name: Upload MTZ Artifact
         uses: actions/upload-artifact@v4

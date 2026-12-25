@@ -6,6 +6,7 @@ venv/
 
 # Built outputs (keep folder via .gitkeep)
 output/*.mtz
+output/*.zip
 output/*.png
 output/*.jpg
 !output/.gitkeep

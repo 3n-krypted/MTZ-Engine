@@ -21,6 +21,13 @@ from xml.sax.saxutils import escape as xml_escape
 
 from PIL import Image, ImageDraw
 
+from pack_widgets import (
+    PackagedWidget,
+    collect_and_pack_widgets,
+    verify_bundled_widgets_in_mtz,
+    write_standalone_widget_pack,
+)
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TEMPLATES_DIR = REPO_ROOT / "templates"
 SAMPLES_DIR = REPO_ROOT / "samples"
@@ -172,7 +179,11 @@ def render_description_xml(cfg: dict) -> bytes:
     return xml_bytes
 
 
-def build_mtz(theme_dir: Path, out_path: Path | None = None) -> Path:
+def build_mtz(
+    theme_dir: Path,
+    out_path: Path | None = None,
+    export_widget_pack: bool = False,
+) -> Path:
     cfg_path = theme_dir / "theme.json"
     if not cfg_path.is_file():
         raise FileNotFoundError(f"Missing theme config: {cfg_path}")
@@ -255,16 +266,43 @@ def build_mtz(theme_dir: Path, out_path: Path | None = None) -> Path:
 
     desc_bytes = render_description_xml(cfg)
 
-    # Outer .mtz archive (STORED, icons + wallpaper only — no System/Framework overrides)
+    # Optional Aether Widgets (bundled strictly under aether_widgets/)
+    raw_widgets_dir = cfg.get("widgetsDir")
+    if raw_widgets_dir:
+        widgets_dir = resolve_repo_path(str(raw_widgets_dir), theme_dir)
+        if widgets_dir is None or not widgets_dir.is_dir():
+            raise FileNotFoundError(f"Widgets directory not found: {raw_widgets_dir}")
+    else:
+        default_widgets_dir = theme_dir / "widgets"
+        widgets_dir = default_widgets_dir if default_widgets_dir.is_dir() else None
+
+    packaged_widgets: list[PackagedWidget] = []
+    if widgets_dir is not None:
+        packaged_widgets = collect_and_pack_widgets(widgets_dir)
+        for pw in packaged_widgets:
+            for warn in pw.warnings:
+                print(f"WARN [widget {pw.arcname}]: {warn}")
+
+    # Outer .mtz archive (STORED, icons + wallpaper + optional aether_widgets/)
     with zipfile.ZipFile(mtz_out, "w", compression=zipfile.ZIP_STORED) as z:
         z.writestr("description.xml", desc_bytes)
         z.writestr("icons", icons_buf.getvalue())
         z.writestr("wallpaper/default_wallpaper.jpg", wp_bytes)
         z.writestr("wallpaper/default_lock_wallpaper.jpg", wp_bytes)
         z.writestr("preview/preview_launcher_0.jpg", prev_bytes_out)
+        for pw in packaged_widgets:
+            z.writestr(f"aether_widgets/{pw.arcname}", pw.data)
 
     size_mb = mtz_out.stat().st_size / (1024 * 1024)
-    print(f"OK: Built {mtz_out} ({size_mb:.2f} MB) | {len(icon_paths)} icons")
+    widget_suffix = f" | {len(packaged_widgets)} aether widget(s)" if packaged_widgets else ""
+    print(f"OK: Built {mtz_out} ({size_mb:.2f} MB) | {len(icon_paths)} icons{widget_suffix}")
+
+    should_export_pack = export_widget_pack or bool(cfg.get("exportWidgetPack", False))
+    if should_export_pack and packaged_widgets:
+        pack_out = mtz_out.with_name(f"{mtz_out.stem}_widgets.zip")
+        write_standalone_widget_pack(packaged_widgets, pack_out)
+        print(f"OK: Exported standalone widget pack {pack_out} ({len(packaged_widgets)} item(s))")
+
     return mtz_out
 
 
@@ -306,11 +344,22 @@ def verify_mtz(mtz_path: Path) -> None:
             raise AssertionError(f"Expected 1220x2712 wallpaper, got {wp.size}")
         print(f"Wallpaper OK: {wp.size} {wp.mode}")
 
+        widget_count, widget_warnings = verify_bundled_widgets_in_mtz(z)
+        if widget_count > 0:
+            for warn in widget_warnings:
+                print(f"WARN [aether_widgets]: {warn}")
+            print(f"Aether Widgets OK: {widget_count} item(s) | {len(widget_warnings)} warning(s)")
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build & verify Xiaomi/HyperOS .mtz packages.")
     parser.add_argument("theme_dir", nargs="?", help="Path to theme folder containing theme.json")
     parser.add_argument("--out", help="Optional output .mtz path")
+    parser.add_argument(
+        "--export-widget-pack",
+        action="store_true",
+        help="Also export standalone output/<THEME>_widgets.zip when widgets are present",
+    )
     parser.add_argument("--verify", help="Verify an existing .mtz file only")
     args = parser.parse_args()
 
@@ -322,7 +371,11 @@ def main() -> int:
         parser.error("Provide a theme directory (e.g. themes/sample-mono-white) or --verify <file.mtz>")
 
     out_path = Path(args.out) if args.out else None
-    built = build_mtz(Path(args.theme_dir), out_path=out_path)
+    built = build_mtz(
+        Path(args.theme_dir),
+        out_path=out_path,
+        export_widget_pack=args.export_widget_pack,
+    )
     verify_mtz(built)
     return 0
 

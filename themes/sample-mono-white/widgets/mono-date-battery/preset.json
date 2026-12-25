@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 2,
+  "id": "mono-white-date-battery",
+  "name": "Mono Date & Battery",
+  "author": "MTZ-Engine",
+  "canvas": {
+    "width": 200,
+    "height": 100,
+    "cornerRadius": 22,
+    "backgroundColor": "#F2E9ECF1",
+    "backgroundGradient": {
+      "type": "linear",
+      "angle": 135,
+      "colors": ["#FFF7F9FC", "#FFE2E7EF"],
+      "stops": [0, 1]
+    }
+  },
+  "layers": [
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 1,
+      "y": 1,
+      "width": 198,
+      "height": 98,
+      "cornerRadius": 22,
+      "fillColor": "#00000000",
+      "strokeColor": "#2614171D",
+      "strokeWidth": 1.2
+    },
+    {
+      "type": "text",
+      "x": 16,
+      "y": 14,
+      "width": 72,
+      "height": 18,
+      "text": "{{day_short}}",
+      "fontSize": 11,
+      "fontWeight": "semibold",
+      "color": "#5E6673",
+      "letterSpacing": 0.12,
+      "uppercase": true
+    },
+    {
+      "type": "text",
+      "x": 116,
+      "y": 14,
+      "width": 68,
+      "height": 18,
+      "text": "{{battery}}%",
+      "fontSize": 11,
+      "fontWeight": "mono",
+      "color": "#14171D",
+      "align": "right"
+    },
+    {
+      "type": "text",
+      "x": 16,
+      "y": 34,
+      "width": 138,
+      "height": 36,
+      "text": "{{date:d MMM}}",
+      "fontSize": 24,
+      "fontWeight": "bold",
+      "color": "#14171D",
+      "verticalAlign": "center"
+    },
+    {
+      "type": "text",
+      "x": 156,
+      "y": 38,
+      "width": 28,
+      "height": 28,
+      "text": "{{charging_symbol}}",
+      "fontSize": 18,
+      "color": "#1D222B",
+      "align": "right",
+      "verticalAlign": "center",
+      "visibleWhen": "$if(bi(charging)=1, 1, 0)$"
+    },
+    {
+      "type": "shape",
+      "shape": "bar",
+      "x": 16,
+      "y": 78,
+      "width": 168,
+      "height": 6,
+      "cornerRadius": 3,
+      "fillColor": "#1D222B",
+      "trackColor": "#1F14171D",
+      "progressToken": "{{battery_pct}}"
+    }
+  ],
+  "touchZones": [
+    {
+      "id": "open_calendar",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 100,
+      "action": {
+        "type": "launch_app",
+        "packageName": "com.google.android.calendar"
+      }
+    }
+  ]
+}

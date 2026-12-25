@@ -10,18 +10,21 @@ Build Xiaomi / HyperOS `.mtz` icon + wallpaper themes from scratch using pure Py
 - **Folder Icons (Default = Transparent):** Unless the user explicitly asks for visible folder icons, keep all 4 folder slots **100% transparent `900x900` RGBA PNGs** (`alpha=0`): `icon_folder.png`, `icon_folder_light.png`, `folder_bg_grid_four_reserved.png`, `folder_bg_grid_four_light_reserved.png`. `scripts/pack_mtz.py` does this automatically when `folderDir` is omitted.
 - **Custom Folder Audit (Xiaomi 2x2 Launcher):** If designing a visible folder icon, account for HyperOS 2x2 mini-icons placed at `~8.5%` outer margin, `~38.0%` icon size, and `~7.0%` center gap (concentric squircle radius `~16.4%` of width, superellipse `p=2.25`).
 - **Wallpapers:** `1220x2712` (`20:9`), JPEG (`quality=98`, `subsampling=0`).
-- **Clean MTZ Scope (No System Overrides):** Outer `.mtz` must be `ZIP_STORED` and include **only** `description.xml`, `icons` (inner `ZIP_DEFLATED`), `wallpaper/`, and `preview/preview_launcher_0.jpg`. Never add `com.android.systemui`, `miui.systemui.plugin`, `framework-res`, `framework-miui-res`, `com.miui.home`, or `com.miui.fliphome` unless explicitly requested.
+- **Clean MTZ Scope (No System Overrides):** Outer `.mtz` must be `ZIP_STORED` and include **only** `description.xml`, `icons` (inner `ZIP_DEFLATED`), `wallpaper/`, `preview/preview_launcher_0.jpg`, and optional `aether_widgets/` (for Aether v1.0.13+ widget auto-import/restore). Never add `com.android.systemui`, `miui.systemui.plugin`, `framework-res`, `framework-miui-res`, `com.miui.home`, or `com.miui.fliphome` unless explicitly requested.
+- **Aether Widgets (`aether_widgets/`):** Keep editable widget sources under `themes/<slug>/widgets/<widget-slug>/preset.json` (plus optional `fonts/` and `assets/`). `scripts/pack_mtz.py` validates every widget against Schema v2 (strict errors, non-blocking layout warnings) and auto-packs each folder into `<widget-slug>.aether` inside `aether_widgets/`. See `docs/AETHER_WIDGETS.md` for full Schema v2 rules and live tokens.
 
 ## Repo Layout
-- `scripts/pack_mtz.py` — Cross-platform `.mtz` builder + verifier (`python scripts/pack_mtz.py themes/<slug>`).
+- `scripts/pack_mtz.py` — Cross-platform `.mtz` builder + verifier (`python scripts/pack_mtz.py themes/<slug>`, supports optional `--export-widget-pack`).
+- `scripts/pack_widgets.py` — Pure-Python Aether Schema v2 validator, `.aether` bundler, and standalone `*_widgets.zip` packager (`python scripts/pack_widgets.py themes/<slug>/widgets` or `--verify <path>`).
 - `scripts/slice_grid.py` — Proportional 6×6 grid slicer matched to `grid_manifest.json` (single `--grid` or folder, optional `--trim`, `--glyph-scale`, `--plate`, `--preview`).
+- `docs/AETHER_WIDGETS.md` — Compact Schema v2 reference for building and pairing Aether widgets with `.mtz` themes (works on Antigravity Remote without local skills).
 - `samples/icons_raw_bw/` — 196 starter `512x512` monochrome app icons (named by Android package name).
 - `samples/grids_6x6/` — 6×6 style-transfer grids (`grid_001.png`..`grid_006.png`), `grid_manifest.json`, and `Prompt.md`.
 - `samples/folders_transparent/` — 4 transparent `900x900` folder PNGs.
 - `samples/white_squircle_base.png` — Blank white squircle base plate (`icon_pattern.png`).
 - `templates/` — `description.xml.tpl`, `transform_config_light.xml`, `transform_config_dark.xml`.
-- `themes/<slug>/` — One folder per theme containing `theme.json` and any generated icons/wallpaper/preview.
-- `output/` — Generated `.mtz` outputs (gitignored).
+- `themes/<slug>/` — One folder per theme containing `theme.json`, optional `widgets/`, and any generated icons/wallpaper/preview.
+- `output/` — Generated `.mtz` and optional `*_widgets.zip` outputs (gitignored).
 
 ## Vibe-Coding Workflow (Preview-First)
 1. **Create a theme folder:** Copy or create `themes/<slug>/theme.json` (see `themes/sample-mono-white/theme.json`).

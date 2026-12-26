@@ -20,18 +20,19 @@
       "fillColor": "#FF1B1E24"
     },
     {
-      "type": "text",
-      "x": 9,
-      "y": 29,
-      "width": 82,
-      "height": 42,
-      "text": "S",
-      "fontSize": 30,
-      "fontWeight": "bold",
-      "color": "#FFF1F3F6",
-      "align": "center",
-      "verticalAlign": "center",
-      "maxLines": 1
+      "type": "path",
+      "name": "sunrise icon",
+      "x": 32,
+      "y": 32,
+      "width": 36,
+      "height": 36,
+      "viewportWidth": 24,
+      "viewportHeight": 24,
+      "pathData": "M3 18 H21 M7 18 A5 5 0 0 1 17 18 M12 10 L12 3 M8.5 6.5 L12 3 L15.5 6.5",
+      "fillColor": "#00000000",
+      "strokeColor": "#FFF1F3F6",
+      "strokeWidth": 2.1,
+      "strokeCap": "round"
     },
     {
       "type": "text",

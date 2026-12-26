@@ -20,18 +20,19 @@
       "fillColor": "#FF1B1E24"
     },
     {
-      "type": "text",
-      "x": 9,
-      "y": 29,
-      "width": 82,
-      "height": 42,
-      "text": "A",
-      "fontSize": 30,
-      "fontWeight": "bold",
-      "color": "#FFF1F3F6",
-      "align": "center",
-      "verticalAlign": "center",
-      "maxLines": 1
+      "type": "path",
+      "name": "aqi icon",
+      "x": 32,
+      "y": 32,
+      "width": 36,
+      "height": 36,
+      "viewportWidth": 24,
+      "viewportHeight": 24,
+      "pathData": "M3 9 H15 A2.5 2.5 0 1 0 13 4.8 M3 14 H19 A2.5 2.5 0 1 1 17 18.2 M3 19 H11",
+      "fillColor": "#00000000",
+      "strokeColor": "#FFF1F3F6",
+      "strokeWidth": 2.1,
+      "strokeCap": "round"
     },
     {
       "type": "text",

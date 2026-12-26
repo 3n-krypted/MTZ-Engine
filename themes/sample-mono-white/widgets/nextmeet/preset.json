@@ -48,18 +48,18 @@
       "fillColor": "#FF1B1E24"
     },
     {
-      "type": "text",
-      "x": 306,
-      "y": 27,
-      "width": 87,
-      "height": 45,
-      "text": "›",
-      "fontSize": 32,
-      "fontWeight": "bold",
-      "color": "#FFF1F3F6",
-      "align": "center",
-      "verticalAlign": "center",
-      "maxLines": 1
+      "type": "path",
+      "x": 0,
+      "y": 0,
+      "width": 400,
+      "height": 100,
+      "viewportWidth": 400,
+      "viewportHeight": 100,
+      "pathData": "M345 40 L356 50 L345 60",
+      "fillColor": "#00000000",
+      "strokeColor": "#FFF1F3F6",
+      "strokeWidth": 4.0,
+      "strokeCap": "round"
     }
   ],
   "touchZones": [

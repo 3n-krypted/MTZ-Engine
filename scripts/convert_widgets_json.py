@@ -47,6 +47,21 @@ LIVE_ANGLE_TOKENS: dict[str, str] = {
     "minuteAngle": "{{minute_angle}}",
 }
 
+# Crisp 24x24 Material-style vector SVG paths replacing single-letter placeholder badges
+BADGE_VECTOR_ICONS: dict[str, str] = {
+    "wifi": "M2.5 9.2 A14.5 14.5 0 0 1 21.5 9.2 M6 13 A9.5 9.5 0 0 1 18 13 M9.4 16.4 A4.5 4.5 0 0 1 14.6 16.4 M12 19.8 L12.01 19.8",
+    "bluetooth": "M7 7 L17 17 L12 22 L12 2 L17 7 L7 17",
+    "alarm": "M12 7 A7 7 0 1 0 12 21 A7 7 0 1 0 12 7 Z M12 10.5 L12 14 L14.5 15.5 M5.5 4.5 L8.5 2.5 M18.5 4.5 L15.5 2.5",
+    "humidity": "M12 3 C12 3 6 10.2 6 14.5 A6 6 0 0 0 18 14.5 C18 10.2 12 3 12 3 Z",
+    "rain": "M6.5 14 H17.5 A3.5 3.5 0 0 0 17 7 A5 5 0 0 0 7.2 6.5 A3.7 3.7 0 0 0 6.5 14 Z M8.5 17 L7.5 20 M12.5 17 L11.5 20 M16.5 17 L15.5 20",
+    "uv": "M12 8 A4 4 0 1 0 12 16 A4 4 0 1 0 12 8 Z M12 2.5 L12 4.8 M12 19.2 L12 21.5 M2.5 12 L4.8 12 M19.2 12 L21.5 12 M5.3 5.3 L6.9 6.9 M17.1 17.1 L18.7 18.7 M18.7 5.3 L17.1 6.9 M6.9 17.1 L5.3 18.7",
+    "sunrise": "M3 18 H21 M7 18 A5 5 0 0 1 17 18 M12 10 L12 3 M8.5 6.5 L12 3 L15.5 6.5",
+    "sunset": "M3 18 H21 M7 18 A5 5 0 0 1 17 18 M12 3 L12 10 M8.5 6.5 L12 10 L15.5 6.5",
+    "aqi": "M3 9 H15 A2.5 2.5 0 1 0 13 4.8 M3 14 H19 A2.5 2.5 0 1 1 17 18.2 M3 19 H11",
+    "feels": "M10 13.8 V5 A2 2 0 0 1 14 5 V13.8 A4 4 0 1 1 10 13.8 Z M12 9 V16.5",
+}
+
+
 # Exact phrase replacements first (avoid double units like "%%" or "°C°")
 EXACT_TEXT_MAP: dict[str, str] = {
     "{storage}%": "{{storage_used}}",
@@ -98,6 +113,8 @@ UNIT_LABEL_OVERRIDES: dict[tuple[str, str], str] = {
     ("wind", "km/h"): "Wind",
     ("wifi", "Mbps"): "Network",
     ("ram", "of 8 GB"): "of {{ram_total_gb}}",
+    ("steps", "{steps}"): "6,240",
+    ("steps", "of {goal}"): "of 8,000",
     ("phone_hub", "RAM GB"): "RAM used",
     ("phone_hub", "76%"): "{{battery}}%",
     ("phone_hub", "5.2"): "{{ram_used}}",
@@ -427,9 +444,46 @@ def convert_widget(
             e = elems[i]
             et = e["type"]
 
-            # Replace unicode search symbol (often tofu box on Android/Windows fonts) with crisp vector magnifying glass
-            if wid == "search" and et == "text" and e.get("text") == "\u2315":
+            # Replace single-letter placeholder badges in the 10 pill widgets with real 24x24 vector icons
+            if (
+                wid in BADGE_VECTOR_ICONS
+                and et == "text"
+                and len(str(e.get("text", "")).strip()) == 1
+                and str(e.get("text", "")).isalpha()
+            ):
                 icon_col = resolve_color(str(e.get("color", "container")), palette)
+                layers.append({
+                    "type": "path",
+                    "name": f"{wid} icon",
+                    "x": 32,
+                    "y": 32,
+                    "width": 36,
+                    "height": 36,
+                    "viewportWidth": 24,
+                    "viewportHeight": 24,
+                    "pathData": BADGE_VECTOR_ICONS[wid],
+                    "fillColor": "#00000000",
+                    "strokeColor": icon_col,
+                    "strokeWidth": 2.1,
+                    "strokeCap": "round",
+                })
+                i += 1
+                continue
+
+            # Replace unicode icon glyphs (often tofu boxes on Android/Windows fonts) with crisp vector SVG paths
+            if et == "text" and (
+                (wid == "search" and e.get("text") == "\u2315")
+                or (wid == "worldclock" and e.get("text") == "\u25f7")
+                or (wid == "delivery" and e.get("text") == "\u2193")
+                or (wid == "nextmeet" and e.get("text") == "\u203a")
+            ):
+                icon_col = resolve_color(str(e.get("color", "container")), palette)
+                path_map = {
+                    "search": "M346 37 A11 11 0 1 0 346 59 A11 11 0 1 0 346 37 Z M354 56 L364 66",
+                    "worldclock": "M350 36 A14 14 0 1 0 350 64 A14 14 0 1 0 350 36 Z M350 42 L350 50 L356 54",
+                    "delivery": "M350 37 L350 61 M341 53 L350 62 L359 53",
+                    "nextmeet": "M345 40 L356 50 L345 60",
+                }
                 layers.append({
                     "type": "path",
                     "x": 0,
@@ -438,16 +492,16 @@ def convert_widget(
                     "height": h,
                     "viewportWidth": w,
                     "viewportHeight": h,
-                    "pathData": "M346 37 A11 11 0 1 0 346 59 A11 11 0 1 0 346 37 Z M354 56 L364 66",
+                    "pathData": path_map[wid],
                     "fillColor": "#00000000",
                     "strokeColor": icon_col,
-                    "strokeWidth": 4.2,
+                    "strokeWidth": 4.0,
                     "strokeCap": "round",
                 })
                 i += 1
                 continue
 
-            # Polish sizing on live-token elements that carry units (e.g. "14 km/h", "29°C")
+            # Polish sizing on live-token elements & tight cards to prevent clipping/overlap
             if wid == "wind" and et == "text" and e.get("text") == "{wind}":
                 e = {**e, "size": 21, "maxWidth": 90}
             elif wid == "weather" and et == "text" and e.get("text") == "{temp}°":
@@ -456,6 +510,14 @@ def convert_widget(
                 e = {**e, "r": 26, "x": 148, "y": 48}
             elif wid == "today" and et == "text" and e.get("text") == "29°":
                 e = {**e, "size": 24, "maxWidth": 72}
+            elif wid == "todo" and et == "text" and e.get("text") in ("{todo0}", "{todo1}", "{todo2}"):
+                e = {**e, "size": 15, "maxWidth": 142}
+            elif wid == "year" and et == "text" and e.get("text") == "Year progress":
+                e = {**e, "size": 14, "maxWidth": 108}
+            elif wid == "ram" and et == "text" and e.get("text") == "{ram}":
+                e = {**e, "size": 28, "maxWidth": 128}
+            elif wid == "work_desk" and et == "text" and e.get("text") in ("Follow up client", "Post reel", "Send sample comp"):
+                e = {**e, "size": 14, "maxWidth": 156}
 
             # Merge track rect + overlapping bound rect into one native Aether bar
             if (

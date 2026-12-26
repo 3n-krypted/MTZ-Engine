@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "id": "m3-clock-stack",
+  "name": "Stacked clock",
+  "author": "MTZ-Engine",
+  "canvas": {
+    "width": 200,
+    "height": 200,
+    "cornerRadius": 100,
+    "backgroundColor": "#FFF1F3F6"
+  },
+  "layers": [
+    {
+      "type": "text",
+      "x": 2,
+      "y": 19,
+      "width": 196,
+      "height": 101,
+      "text": "{{time:HH}}",
+      "fontSize": 72,
+      "fontWeight": "bold",
+      "color": "#FF1B1E24",
+      "align": "center",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 2,
+      "y": 86,
+      "width": 196,
+      "height": 101,
+      "text": "{{time:mm}}",
+      "fontSize": 72,
+      "fontWeight": "bold",
+      "color": "#FF14171D",
+      "align": "center",
+      "verticalAlign": "center",
+      "maxLines": 1
+    }
+  ],
+  "touchZones": [
+    {
+      "id": "open_clock",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 200,
+      "action": {
+        "type": "launch_app",
+        "packageName": "com.android.deskclock"
+      }
+    }
+  ]
+}

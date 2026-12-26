@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 2,
+  "id": "m3-search",
+  "name": "Search",
+  "author": "MTZ-Engine",
+  "canvas": {
+    "width": 400,
+    "height": 100,
+    "cornerRadius": 50,
+    "backgroundColor": "#FFDCE1E8"
+  },
+  "layers": [
+    {
+      "type": "text",
+      "x": 36,
+      "y": 21,
+      "width": 270,
+      "height": 33,
+      "text": "Search",
+      "fontSize": 23,
+      "fontWeight": "bold",
+      "color": "#FF14171D",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 36,
+      "y": 55,
+      "width": 270,
+      "height": 24,
+      "text": "Apps, files, web",
+      "fontSize": 17,
+      "fontWeight": "medium",
+      "color": "#FF14171D",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "shape",
+      "shape": "circle",
+      "x": 318,
+      "y": 18,
+      "width": 64,
+      "height": 64,
+      "fillColor": "#FF1B1E24"
+    },
+    {
+      "type": "path",
+      "x": 0,
+      "y": 0,
+      "width": 400,
+      "height": 100,
+      "viewportWidth": 400,
+      "viewportHeight": 100,
+      "pathData": "M346 37 A11 11 0 1 0 346 59 A11 11 0 1 0 346 37 Z M354 56 L364 66",
+      "fillColor": "#00000000",
+      "strokeColor": "#FFF1F3F6",
+      "strokeWidth": 4.2,
+      "strokeCap": "round"
+    }
+  ],
+  "touchZones": [
+    {
+      "id": "open_search",
+      "x": 0,
+      "y": 0,
+      "width": 400,
+      "height": 100,
+      "action": {
+        "type": "launch_app",
+        "packageName": "com.google.android.googlequicksearchbox"
+      }
+    }
+  ]
+}

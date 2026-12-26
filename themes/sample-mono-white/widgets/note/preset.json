@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 2,
+  "id": "m3-note",
+  "name": "Note",
+  "author": "MTZ-Engine",
+  "canvas": {
+    "width": 200,
+    "height": 200,
+    "cornerRadius": 28,
+    "backgroundColor": "#FFDCE1E8"
+  },
+  "layers": [
+    {
+      "type": "text",
+      "x": 22,
+      "y": 26,
+      "width": 156,
+      "height": 26,
+      "text": "Note",
+      "fontSize": 18,
+      "fontWeight": "medium",
+      "color": "#FF1B1E24",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 22,
+      "y": 70,
+      "width": 156,
+      "height": 33,
+      "text": "Site tripping",
+      "fontSize": 23,
+      "fontWeight": "bold",
+      "color": "#FF14171D",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 22,
+      "y": 103,
+      "width": 156,
+      "height": 33,
+      "text": "Sabado, 2 PM",
+      "fontSize": 23,
+      "fontWeight": "bold",
+      "color": "#FF14171D",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    }
+  ],
+  "touchZones": [
+    {
+      "id": "refresh",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 200,
+      "action": {
+        "type": "refresh"
+      }
+    }
+  ]
+}

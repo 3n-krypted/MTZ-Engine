@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "id": "m3-weather",
+  "name": "Weather",
+  "author": "MTZ-Engine",
+  "canvas": {
+    "width": 200,
+    "height": 200,
+    "cornerRadius": 28,
+    "backgroundColor": "#FFF1F3F6"
+  },
+  "layers": [
+    {
+      "type": "shape",
+      "shape": "circle",
+      "x": 122,
+      "y": 22,
+      "width": 52,
+      "height": 52,
+      "fillColor": "#FFDCE1E8"
+    },
+    {
+      "type": "text",
+      "x": 22,
+      "y": 63,
+      "width": 156,
+      "height": 65,
+      "text": "{{weather_temp}}",
+      "fontSize": 46,
+      "fontWeight": "bold",
+      "color": "#FF14171D",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 22,
+      "y": 124,
+      "width": 156,
+      "height": 28,
+      "text": "{{weather_cond}}",
+      "fontSize": 20,
+      "fontWeight": "bold",
+      "color": "#FF1B1E24",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 22,
+      "y": 154,
+      "width": 156,
+      "height": 26,
+      "text": "{{weather_city}}",
+      "fontSize": 18,
+      "fontWeight": "medium",
+      "color": "#FF14171D",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    }
+  ],
+  "touchZones": [
+    {
+      "id": "refresh",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 200,
+      "action": {
+        "type": "refresh"
+      }
+    }
+  ]
+}

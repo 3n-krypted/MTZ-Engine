@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 2,
+  "id": "m3-worldclock",
+  "name": "World clock",
+  "author": "MTZ-Engine",
+  "canvas": {
+    "width": 400,
+    "height": 100,
+    "cornerRadius": 50,
+    "backgroundColor": "#FFF1F3F6"
+  },
+  "layers": [
+    {
+      "type": "text",
+      "x": 36,
+      "y": 21,
+      "width": 270,
+      "height": 33,
+      "text": "Dubai  8:58 AM",
+      "fontSize": 23,
+      "fontWeight": "bold",
+      "color": "#FF14171D",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 36,
+      "y": 55,
+      "width": 270,
+      "height": 24,
+      "text": "Riyadh  7:58 AM",
+      "fontSize": 17,
+      "fontWeight": "medium",
+      "color": "#FF14171D",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "shape",
+      "shape": "circle",
+      "x": 318,
+      "y": 18,
+      "width": 64,
+      "height": 64,
+      "fillColor": "#FF1B1E24"
+    },
+    {
+      "type": "text",
+      "x": 306,
+      "y": 27,
+      "width": 87,
+      "height": 45,
+      "text": "◷",
+      "fontSize": 32,
+      "fontWeight": "bold",
+      "color": "#FFF1F3F6",
+      "align": "center",
+      "verticalAlign": "center",
+      "maxLines": 1
+    }
+  ],
+  "touchZones": [
+    {
+      "id": "open_clock",
+      "x": 0,
+      "y": 0,
+      "width": 400,
+      "height": 100,
+      "action": {
+        "type": "launch_app",
+        "packageName": "com.android.deskclock"
+      }
+    }
+  ]
+}

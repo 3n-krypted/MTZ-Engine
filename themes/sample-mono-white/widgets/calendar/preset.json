@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 2,
+  "id": "m3-calendar",
+  "name": "Month calendar",
+  "author": "MTZ-Engine",
+  "canvas": {
+    "width": 400,
+    "height": 500,
+    "cornerRadius": 32,
+    "backgroundColor": "#FFF1F3F6"
+  },
+  "layers": [
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 16,
+      "y": 16,
+      "width": 368,
+      "height": 96,
+      "cornerRadius": 30,
+      "fillColor": "#FF1B1E24"
+    },
+    {
+      "type": "text",
+      "x": 40,
+      "y": 36,
+      "width": 230,
+      "height": 56,
+      "text": "{{month_full}}",
+      "fontSize": 36,
+      "fontWeight": "bold",
+      "color": "#FFF1F3F6",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 274,
+      "y": 44,
+      "width": 86,
+      "height": 42,
+      "text": "{{year}}",
+      "fontSize": 26,
+      "fontWeight": "bold",
+      "color": "#FFDCE1E8",
+      "align": "right",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 20,
+      "y": 132,
+      "width": 360,
+      "height": 176,
+      "cornerRadius": 30,
+      "fillColor": "#FFDCE1E8"
+    },
+    {
+      "type": "text",
+      "x": 44,
+      "y": 152,
+      "width": 200,
+      "height": 28,
+      "text": "{{day_of_week}}",
+      "fontSize": 18,
+      "fontWeight": "semibold",
+      "color": "#FF1B1E24",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 40,
+      "y": 180,
+      "width": 200,
+      "height": 116,
+      "text": "{{day_num}}",
+      "fontSize": 80,
+      "fontWeight": "bold",
+      "color": "#FF14171D",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 20,
+      "y": 328,
+      "width": 360,
+      "height": 152,
+      "cornerRadius": 30,
+      "fillColor": "#FF1B1E24"
+    },
+    {
+      "type": "text",
+      "x": 44,
+      "y": 348,
+      "width": 312,
+      "height": 24,
+      "text": "Next event",
+      "fontSize": 14,
+      "fontWeight": "semibold",
+      "color": "#FFDCE1E8",
+      "letterSpacing": 0.06,
+      "uppercase": true,
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 44,
+      "y": 378,
+      "width": 312,
+      "height": 42,
+      "text": "{{cal_title}}",
+      "fontSize": 26,
+      "fontWeight": "bold",
+      "color": "#FFF1F3F6",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 44,
+      "y": 424,
+      "width": 312,
+      "height": 30,
+      "text": "{{cal_time}} · {{cal_countdown}}",
+      "fontSize": 16,
+      "fontWeight": "medium",
+      "color": "#FFDCE1E8",
+      "verticalAlign": "center",
+      "maxLines": 1
+    }
+  ],
+  "touchZones": [
+    {
+      "id": "open_calendar",
+      "x": 0,
+      "y": 0,
+      "width": 400,
+      "height": 500,
+      "action": {
+        "type": "launch_app",
+        "packageName": "com.google.android.calendar"
+      }
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 2,
+  "id": "m3-sun-path",
+  "name": "Sun path",
+  "author": "MTZ-Engine",
+  "canvas": {
+    "width": 200,
+    "height": 300,
+    "cornerRadius": 28,
+    "backgroundColor": "#FF1B1E24"
+  },
+  "layers": [
+    {
+      "type": "text",
+      "x": 46,
+      "y": 27,
+      "width": 109,
+      "height": 28,
+      "text": "Daylight",
+      "fontSize": 20,
+      "fontWeight": "medium",
+      "color": "#FFDCE1E8",
+      "align": "center",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "path",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 300,
+      "viewportWidth": 200,
+      "viewportHeight": 300,
+      "pathData": "M28 170 A72 72 0 0 1 172 170",
+      "fillColor": "#00000000",
+      "strokeColor": "#FFDCE1E8",
+      "strokeWidth": 6,
+      "strokeCap": "round"
+    },
+    {
+      "type": "shape",
+      "shape": "circle",
+      "x": 133,
+      "y": 101,
+      "width": 36,
+      "height": 36,
+      "fillColor": "#FFF1F3F6"
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 20,
+      "y": 170,
+      "width": 160,
+      "height": 4,
+      "cornerRadius": 2,
+      "fillColor": "#FFDCE1E8"
+    },
+    {
+      "type": "text",
+      "x": 12,
+      "y": 181,
+      "width": 49,
+      "height": 26,
+      "text": "6:14",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "color": "#FFF1F3F6",
+      "align": "center",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 140,
+      "y": 181,
+      "width": 49,
+      "height": 26,
+      "text": "5:36",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "color": "#FFF1F3F6",
+      "align": "center",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 20,
+      "y": 209,
+      "width": 160,
+      "height": 54,
+      "text": "11h 22m",
+      "fontSize": 38,
+      "fontWeight": "bold",
+      "color": "#FFF1F3F6",
+      "align": "center",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 40,
+      "y": 261,
+      "width": 120,
+      "height": 23,
+      "text": "of sunlight",
+      "fontSize": 16,
+      "fontWeight": "medium",
+      "color": "#FFDCE1E8",
+      "align": "center",
+      "verticalAlign": "center",
+      "maxLines": 1
+    }
+  ],
+  "touchZones": [
+    {
+      "id": "refresh",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 300,
+      "action": {
+        "type": "refresh"
+      }
+    }
+  ]
+}

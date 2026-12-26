@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "id": "m3-steps",
+  "name": "Steps",
+  "author": "MTZ-Engine",
+  "canvas": {
+    "width": 200,
+    "height": 200,
+    "cornerRadius": 28,
+    "backgroundColor": "#FF1B1E24"
+  },
+  "layers": [
+    {
+      "type": "text",
+      "x": 66,
+      "y": 27,
+      "width": 68,
+      "height": 28,
+      "text": "Steps",
+      "fontSize": 20,
+      "fontWeight": "medium",
+      "color": "#FFDCE1E8",
+      "align": "center",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 20,
+      "y": 61,
+      "width": 160,
+      "height": 65,
+      "text": "{steps}",
+      "fontSize": 46,
+      "fontWeight": "bold",
+      "color": "#FFF1F3F6",
+      "align": "center",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 30,
+      "y": 135,
+      "width": 140,
+      "height": 14,
+      "cornerRadius": 7,
+      "fillColor": "#FF14171D"
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 30,
+      "y": 135,
+      "width": 109,
+      "height": 14,
+      "cornerRadius": 7,
+      "fillColor": "#FFDCE1E8"
+    },
+    {
+      "type": "text",
+      "x": 30,
+      "y": 156,
+      "width": 140,
+      "height": 26,
+      "text": "of {goal}",
+      "fontSize": 18,
+      "fontWeight": "medium",
+      "color": "#FFF1F3F6",
+      "align": "center",
+      "verticalAlign": "center",
+      "maxLines": 1
+    }
+  ],
+  "touchZones": [
+    {
+      "id": "refresh",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 200,
+      "action": {
+        "type": "refresh"
+      }
+    }
+  ]
+}

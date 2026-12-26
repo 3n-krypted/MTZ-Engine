@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 2,
+  "id": "m3-year",
+  "name": "Year progress",
+  "author": "MTZ-Engine",
+  "canvas": {
+    "width": 200,
+    "height": 100,
+    "cornerRadius": 24,
+    "backgroundColor": "#FFF1F3F6"
+  },
+  "layers": [
+    {
+      "type": "text",
+      "x": 20,
+      "y": 28,
+      "width": 92,
+      "height": 23,
+      "text": "Year progress",
+      "fontSize": 16,
+      "fontWeight": "medium",
+      "color": "#FF14171D",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 114,
+      "y": 24,
+      "width": 66,
+      "height": 28,
+      "text": "{{year}}",
+      "fontSize": 20,
+      "fontWeight": "bold",
+      "color": "#FF1B1E24",
+      "align": "right",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "shape",
+      "shape": "bar",
+      "x": 20,
+      "y": 62,
+      "width": 160,
+      "height": 18,
+      "cornerRadius": 9,
+      "fillColor": "#FF1B1E24",
+      "trackColor": "#FFDCE1E8",
+      "progressToken": "{{year_pct}}"
+    }
+  ],
+  "touchZones": [
+    {
+      "id": "refresh",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 100,
+      "action": {
+        "type": "refresh"
+      }
+    }
+  ]
+}

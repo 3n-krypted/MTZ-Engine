@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 2,
+  "id": "m3-bluetooth",
+  "name": "Bluetooth",
+  "author": "MTZ-Engine",
+  "canvas": {
+    "width": 200,
+    "height": 100,
+    "cornerRadius": 50,
+    "backgroundColor": "#FFDCE1E8"
+  },
+  "layers": [
+    {
+      "type": "shape",
+      "shape": "circle",
+      "x": 16,
+      "y": 16,
+      "width": 68,
+      "height": 68,
+      "fillColor": "#FF1B1E24"
+    },
+    {
+      "type": "text",
+      "x": 9,
+      "y": 29,
+      "width": 82,
+      "height": 42,
+      "text": "B",
+      "fontSize": 30,
+      "fontWeight": "bold",
+      "color": "#FFF1F3F6",
+      "align": "center",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 96,
+      "y": 18,
+      "width": 80,
+      "height": 40,
+      "text": "On",
+      "fontSize": 28,
+      "fontWeight": "bold",
+      "color": "#FF14171D",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 96,
+      "y": 56,
+      "width": 86,
+      "height": 23,
+      "text": "Earbuds",
+      "fontSize": 16,
+      "fontWeight": "medium",
+      "color": "#FF14171D",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    }
+  ],
+  "touchZones": [
+    {
+      "id": "open_settings",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 100,
+      "action": {
+        "type": "launch_app",
+        "packageName": "com.android.settings"
+      }
+    }
+  ]
+}

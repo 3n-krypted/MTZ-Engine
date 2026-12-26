@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 2,
+  "id": "m3-timeline",
+  "name": "Day timeline",
+  "author": "MTZ-Engine",
+  "canvas": {
+    "width": 200,
+    "height": 300,
+    "cornerRadius": 28,
+    "backgroundColor": "#FFF1F3F6"
+  },
+  "layers": [
+    {
+      "type": "text",
+      "x": 24,
+      "y": 21,
+      "width": 164,
+      "height": 31,
+      "text": "My day",
+      "fontSize": 22,
+      "fontWeight": "bold",
+      "color": "#FF1B1E24",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 33,
+      "y": 70,
+      "width": 4,
+      "height": 200,
+      "cornerRadius": 2,
+      "fillColor": "#FFDCE1E8"
+    },
+    {
+      "type": "shape",
+      "shape": "circle",
+      "x": 25,
+      "y": 66,
+      "width": 20,
+      "height": 20,
+      "fillColor": "#FF1B1E24"
+    },
+    {
+      "type": "text",
+      "x": 58,
+      "y": 55,
+      "width": 118,
+      "height": 26,
+      "text": "Workout",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "color": "#FF14171D",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 58,
+      "y": 78,
+      "width": 130,
+      "height": 20,
+      "text": "7 AM",
+      "fontSize": 13,
+      "fontWeight": "medium",
+      "color": "#FF1B1E24",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "shape",
+      "shape": "circle",
+      "x": 25,
+      "y": 113,
+      "width": 20,
+      "height": 20,
+      "fillColor": "#FF1B1E24"
+    },
+    {
+      "type": "text",
+      "x": 58,
+      "y": 102,
+      "width": 118,
+      "height": 26,
+      "text": "Meeting",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "color": "#FF14171D",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 58,
+      "y": 125,
+      "width": 130,
+      "height": 20,
+      "text": "9 AM",
+      "fontSize": 13,
+      "fontWeight": "medium",
+      "color": "#FF1B1E24",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "shape",
+      "shape": "circle",
+      "x": 25,
+      "y": 160,
+      "width": 20,
+      "height": 20,
+      "fillColor": "#FF1B1E24"
+    },
+    {
+      "type": "text",
+      "x": 58,
+      "y": 149,
+      "width": 118,
+      "height": 26,
+      "text": "Site visit",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "color": "#FF14171D",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 58,
+      "y": 172,
+      "width": 130,
+      "height": 20,
+      "text": "1 PM",
+      "fontSize": 13,
+      "fontWeight": "medium",
+      "color": "#FF1B1E24",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "shape",
+      "shape": "circle",
+      "x": 25,
+      "y": 207,
+      "width": 20,
+      "height": 20,
+      "fillColor": "#FF1B1E24"
+    },
+    {
+      "type": "text",
+      "x": 58,
+      "y": 196,
+      "width": 118,
+      "height": 26,
+      "text": "Edit reel",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "color": "#FF14171D",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 58,
+      "y": 219,
+      "width": 130,
+      "height": 20,
+      "text": "4 PM",
+      "fontSize": 13,
+      "fontWeight": "medium",
+      "color": "#FF1B1E24",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "shape",
+      "shape": "circle",
+      "x": 25,
+      "y": 254,
+      "width": 20,
+      "height": 20,
+      "fillColor": "#FF1B1E24"
+    },
+    {
+      "type": "text",
+      "x": 58,
+      "y": 243,
+      "width": 118,
+      "height": 26,
+      "text": "Rest",
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "color": "#FF14171D",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 58,
+      "y": 266,
+      "width": 130,
+      "height": 20,
+      "text": "8 PM",
+      "fontSize": 13,
+      "fontWeight": "medium",
+      "color": "#FF1B1E24",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    }
+  ],
+  "touchZones": [
+    {
+      "id": "refresh",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 300,
+      "action": {
+        "type": "refresh"
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 2,
+  "id": "m3-alarm",
+  "name": "Alarm",
+  "author": "MTZ-Engine",
+  "canvas": {
+    "width": 200,
+    "height": 100,
+    "cornerRadius": 50,
+    "backgroundColor": "#FFF1F3F6"
+  },
+  "layers": [
+    {
+      "type": "shape",
+      "shape": "circle",
+      "x": 16,
+      "y": 16,
+      "width": 68,
+      "height": 68,
+      "fillColor": "#FF1B1E24"
+    },
+    {
+      "type": "text",
+      "x": 9,
+      "y": 29,
+      "width": 82,
+      "height": 42,
+      "text": "A",
+      "fontSize": 30,
+      "fontWeight": "bold",
+      "color": "#FFF1F3F6",
+      "align": "center",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 96,
+      "y": 18,
+      "width": 80,
+      "height": 40,
+      "text": "{{next_alarm_time}}",
+      "fontSize": 28,
+      "fontWeight": "bold",
+      "color": "#FF14171D",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 96,
+      "y": 56,
+      "width": 86,
+      "height": 23,
+      "text": "Alarm",
+      "fontSize": 16,
+      "fontWeight": "medium",
+      "color": "#FF1B1E24",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    }
+  ],
+  "touchZones": [
+    {
+      "id": "open_clock",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 100,
+      "action": {
+        "type": "launch_app",
+        "packageName": "com.android.deskclock"
+      }
+    }
+  ]
+}

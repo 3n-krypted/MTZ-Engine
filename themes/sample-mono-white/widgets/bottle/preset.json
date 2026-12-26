@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 2,
+  "id": "m3-bottle",
+  "name": "Water bottle",
+  "author": "MTZ-Engine",
+  "canvas": {
+    "width": 200,
+    "height": 300,
+    "cornerRadius": 28,
+    "backgroundColor": "#FFF1F3F6"
+  },
+  "layers": [
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 78,
+      "y": 24,
+      "width": 44,
+      "height": 24,
+      "cornerRadius": 8,
+      "fillColor": "#FF1B1E24"
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 46,
+      "y": 52,
+      "width": 108,
+      "height": 180,
+      "cornerRadius": 36,
+      "fillColor": "#FFDCE1E8"
+    },
+    {
+      "type": "shape",
+      "shape": "rect",
+      "x": 54,
+      "y": 110,
+      "width": 92,
+      "height": 114,
+      "cornerRadius": 28,
+      "fillColor": "#FF1B1E24"
+    },
+    {
+      "type": "text",
+      "x": 59,
+      "y": 144,
+      "width": 82,
+      "height": 42,
+      "text": "64%",
+      "fontSize": 30,
+      "fontWeight": "bold",
+      "color": "#FFF1F3F6",
+      "align": "center",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 52,
+      "y": 234,
+      "width": 95,
+      "height": 40,
+      "text": "1.6 L",
+      "fontSize": 28,
+      "fontWeight": "bold",
+      "color": "#FF14171D",
+      "align": "center",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 59,
+      "y": 270,
+      "width": 82,
+      "height": 21,
+      "text": "of 2.5 L",
+      "fontSize": 15,
+      "fontWeight": "medium",
+      "color": "#FF1B1E24",
+      "align": "center",
+      "verticalAlign": "center",
+      "maxLines": 1
+    }
+  ],
+  "touchZones": [
+    {
+      "id": "refresh",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 300,
+      "action": {
+        "type": "refresh"
+      }
+    }
+  ]
+}

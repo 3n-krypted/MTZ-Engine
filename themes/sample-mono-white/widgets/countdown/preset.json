@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 2,
+  "id": "m3-countdown",
+  "name": "Countdown",
+  "author": "MTZ-Engine",
+  "canvas": {
+    "width": 400,
+    "height": 100,
+    "cornerRadius": 24,
+    "backgroundColor": "#FF1B1E24"
+  },
+  "layers": [
+    {
+      "type": "text",
+      "x": 28,
+      "y": 18,
+      "width": 360,
+      "height": 34,
+      "text": "New Year",
+      "fontSize": 24,
+      "fontWeight": "bold",
+      "color": "#FFF1F3F6",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 28,
+      "y": 53,
+      "width": 360,
+      "height": 26,
+      "text": "January 1",
+      "fontSize": 18,
+      "fontWeight": "medium",
+      "color": "#FFDCE1E8",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 172,
+      "y": 26,
+      "width": 200,
+      "height": 56,
+      "text": "{{days_left_year}} days",
+      "fontSize": 40,
+      "fontWeight": "bold",
+      "color": "#FFF1F3F6",
+      "align": "right",
+      "verticalAlign": "center",
+      "maxLines": 1
+    }
+  ],
+  "touchZones": [
+    {
+      "id": "open_calendar",
+      "x": 0,
+      "y": 0,
+      "width": 400,
+      "height": 100,
+      "action": {
+        "type": "launch_app",
+        "packageName": "com.google.android.calendar"
+      }
+    }
+  ]
+}

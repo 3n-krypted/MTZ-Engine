@@ -217,8 +217,9 @@ def build_mtz(
     pattern_path = resolve_repo_path(cfg.get("iconPattern"), theme_dir)
     # Optional custom icon_mask
     mask_path = resolve_repo_path(cfg.get("iconMask"), theme_dir)
-    # Optional custom folder dir (defaults to 4x 100% transparent 900x900 PNGs)
+    # Optional custom folder dir (defaults to samples/folders_transparent/, falling back to alpha=0 900x900 PNGs)
     folder_dir = resolve_repo_path(cfg.get("folderDir"), theme_dir)
+    default_folder_dir = SAMPLES_DIR / "folders_transparent"
     transparent_folder_bytes = make_transparent_folder_bytes()
 
     # Build inner `icons` ZIP (DEFLATED)
@@ -233,8 +234,11 @@ def build_mtz(
         for slot in FOLDER_SLOTS:
             fname = Path(slot).name
             custom_folder = folder_dir / fname if folder_dir else None
+            default_folder = default_folder_dir / fname
             if custom_folder and custom_folder.is_file():
                 iz.write(custom_folder, arcname=slot)
+            elif default_folder.is_file():
+                iz.write(default_folder, arcname=slot)
             else:
                 iz.writestr(slot, transparent_folder_bytes)
 

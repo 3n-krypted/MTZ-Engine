@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 2,
+  "id": "m3-month",
+  "name": "Month and day",
+  "author": "MTZ-Engine",
+  "canvas": {
+    "width": 200,
+    "height": 200,
+    "cornerRadius": 28,
+    "backgroundColor": "#FFF1F3F6"
+  },
+  "layers": [
+    {
+      "type": "text",
+      "x": 20,
+      "y": 22,
+      "width": 160,
+      "height": 34,
+      "text": "{{month_full}}",
+      "fontSize": 24,
+      "fontWeight": "bold",
+      "color": "#FF1B1E24",
+      "align": "center",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 2,
+      "y": 45,
+      "width": 196,
+      "height": 110,
+      "text": "{{day_num}}",
+      "fontSize": 78,
+      "fontWeight": "bold",
+      "color": "#FF14171D",
+      "align": "center",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 25,
+      "y": 151,
+      "width": 150,
+      "height": 28,
+      "text": "{{day_of_week}}",
+      "fontSize": 20,
+      "fontWeight": "medium",
+      "color": "#FF1B1E24",
+      "align": "center",
+      "verticalAlign": "center",
+      "maxLines": 1
+    }
+  ],
+  "touchZones": [
+    {
+      "id": "open_calendar",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 200,
+      "action": {
+        "type": "launch_app",
+        "packageName": "com.google.android.calendar"
+      }
+    }
+  ]
+}

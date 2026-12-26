@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 2,
+  "id": "m3-battery",
+  "name": "Battery",
+  "author": "MTZ-Engine",
+  "canvas": {
+    "width": 200,
+    "height": 100,
+    "cornerRadius": 24,
+    "backgroundColor": "#FFF1F3F6"
+  },
+  "layers": [
+    {
+      "type": "text",
+      "x": 20,
+      "y": 26,
+      "width": 168,
+      "height": 26,
+      "text": "Battery",
+      "fontSize": 18,
+      "fontWeight": "medium",
+      "color": "#FF14171D",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 12,
+      "y": 19,
+      "width": 168,
+      "height": 34,
+      "text": "{{battery}}%",
+      "fontSize": 24,
+      "fontWeight": "bold",
+      "color": "#FF1B1E24",
+      "align": "right",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "shape",
+      "shape": "bar",
+      "x": 20,
+      "y": 62,
+      "width": 160,
+      "height": 18,
+      "cornerRadius": 9,
+      "fillColor": "#FF1B1E24",
+      "trackColor": "#FFDCE1E8",
+      "progressToken": "{{battery_pct}}"
+    }
+  ],
+  "touchZones": [
+    {
+      "id": "open_settings",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 100,
+      "action": {
+        "type": "launch_app",
+        "packageName": "com.android.settings"
+      }
+    }
+  ]
+}

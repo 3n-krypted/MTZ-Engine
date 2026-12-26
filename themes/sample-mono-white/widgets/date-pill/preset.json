@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 2,
+  "id": "m3-date-pill",
+  "name": "Date",
+  "author": "MTZ-Engine",
+  "canvas": {
+    "width": 200,
+    "height": 100,
+    "cornerRadius": 50,
+    "backgroundColor": "#FF1B1E24"
+  },
+  "layers": [
+    {
+      "type": "shape",
+      "shape": "circle",
+      "x": 14,
+      "y": 14,
+      "width": 72,
+      "height": 72,
+      "fillColor": "#FFDCE1E8"
+    },
+    {
+      "type": "text",
+      "x": 2,
+      "y": 26,
+      "width": 96,
+      "height": 48,
+      "text": "{{day_num}}",
+      "fontSize": 34,
+      "fontWeight": "bold",
+      "color": "#FF14171D",
+      "align": "center",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 93,
+      "y": 27,
+      "width": 92,
+      "height": 24,
+      "text": "{{day_of_week}}",
+      "fontSize": 17,
+      "fontWeight": "bold",
+      "color": "#FFF1F3F6",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    },
+    {
+      "type": "text",
+      "x": 93,
+      "y": 55,
+      "width": 92,
+      "height": 24,
+      "text": "{{month_full}}",
+      "fontSize": 17,
+      "fontWeight": "medium",
+      "color": "#FFDCE1E8",
+      "align": "left",
+      "verticalAlign": "center",
+      "maxLines": 1
+    }
+  ],
+  "touchZones": [
+    {
+      "id": "open_calendar",
+      "x": 0,
+      "y": 0,
+      "width": 200,
+      "height": 100,
+      "action": {
+        "type": "launch_app",
+        "packageName": "com.google.android.calendar"
+      }
+    }
+  ]
+}

@@ -19,7 +19,7 @@ import zipfile
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 
 from pack_widgets import (
     PackagedWidget,
@@ -250,7 +250,7 @@ def build_mtz(
     if wp_path and wp_path.is_file():
         wp_img = Image.open(wp_path).convert("RGB")
         if wp_img.size != (1220, 2712):
-            wp_img = wp_img.resize((1220, 2712), Image.Resampling.LANCZOS)
+            wp_img = ImageOps.fit(wp_img, (1220, 2712), method=Image.Resampling.LANCZOS)
     else:
         wp_colors = cfg.get("wallpaperGradient", ["#1C1F24", "#0E1013"])
         wp_img = make_gradient_wallpaper(1220, 2712, wp_colors[0], wp_colors[1])

@@ -10,5 +10,6 @@
   "iconsDir": "samples/icons_raw_bw",
   "iconPattern": "samples/white_squircle_base.png",
   "fallbackFilter": "light",
-  "wallpaperGradient": ["#E9ECF1", "#CFD6E0"]
+  "wallpaper": "wallpaper.jpg",
+  "wallpaperGradient": ["#2A2F38", "#111318"]
 }

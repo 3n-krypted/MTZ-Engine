@@ -68,16 +68,18 @@ EXACT_TEXT_MAP: dict[str, str] = {
     "{temp}°": "{{weather_temp}}",
     "{daysToNY} days": "{{days_left_year}} days",
     "{hour}:{minute}": "{{time:HH:mm}}",
-    "{weekday}, {month} {date}": "{{day_short}}, {{date:MMM d}}",
+    "{weekday}, {month} {date}": "{{date:EEE}}, {{date:MMM d}}",
 }
 
 # Individual placeholder replacements (only genuine live Aether tokens)
+# Note: Use {{date:EEEE}}/{{date:MMMM}} instead of {{day_of_week}}/{{month_full}}
+# because Aether's TokenResolver.kt uppercases the shorthand tokens.
 LIVE_TEXT_TOKENS: dict[str, str] = {
     "{hour}": "{{time:HH}}",
     "{minute}": "{{time:mm}}",
     "{date}": "{{day_num}}",
-    "{weekday}": "{{day_of_week}}",
-    "{month}": "{{month_full}}",
+    "{weekday}": "{{date:EEEE}}",
+    "{month}": "{{date:MMMM}}",
     "{year}": "{{year}}",
     "{yyyy}": "{{year}}",
     "{daysToNY}": "{{days_left_year}}",
@@ -277,7 +279,7 @@ def build_calendar_layers(canvas_w: int, canvas_h: int, palette: dict[str, str])
             "y": 36,
             "width": 230,
             "height": 56,
-            "text": "{{month_full}}",
+            "text": "{{date:MMMM}}",
             "fontSize": 36,
             "fontWeight": "bold",
             "color": container,
@@ -314,7 +316,7 @@ def build_calendar_layers(canvas_w: int, canvas_h: int, palette: dict[str, str])
             "y": 152,
             "width": 200,
             "height": 28,
-            "text": "{{day_of_week}}",
+            "text": "{{date:EEEE}}",
             "fontSize": 18,
             "fontWeight": "semibold",
             "color": primary,
@@ -464,7 +466,7 @@ def convert_widget(
                     "pathData": BADGE_VECTOR_ICONS[wid],
                     "fillColor": "#00000000",
                     "strokeColor": icon_col,
-                    "strokeWidth": 2.1,
+                    "strokeWidth": 3.0,
                     "strokeCap": "round",
                 })
                 i += 1

@@ -44,7 +44,7 @@
       "y": 147,
       "width": 260,
       "height": 26,
-      "text": "{{day_short}}, {{date:MMM d}}",
+      "text": "{{date:EEE}}, {{date:MMM d}}",
       "fontSize": 18,
       "fontWeight": "medium",
       "color": "#FF1B1E24",
